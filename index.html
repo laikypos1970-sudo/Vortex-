@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b14">
+<title>VORTEX — Игровая арена</title>
+<style>
+:root{--bg:#090b14;--panel:#121729;--panel2:#1a2138;--line:#293451;--text:#f4f6ff;--muted:#a8b1ca;--accent:#8b5cf6;--cyan:#22d3ee;--good:#34d399;--bad:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#252052 0,#090b14 45%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 5vw;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:900;letter-spacing:4px}.logo span{color:var(--cyan)}
+.pill{background:#1b2440;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--muted);font-size:13px}
+main{max-width:1100px;margin:auto;padding:28px 18px 60px}.hero{text-align:center;padding:35px 10px 28px}.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.04;margin:0 0 12px}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);max-width:650px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat,.card{background:linear-gradient(145deg,var(--panel),#101526);border:1px solid var(--line);border-radius:18px;padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:4px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:30px 0 14px}.section-title h2{margin:0;font-size:22px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.game{min-height:180px;display:flex;flex-direction:column;justify-content:space-between}.game .emoji{font-size:30px}.game h3{margin:8px 0 3px}.game p{margin:0;color:var(--muted);font-size:14px}
+button{border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(100deg,var(--accent),#5865f2);color:white;font-weight:700;font-size:15px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#242d49;border:1px solid var(--line)}.game button{margin-top:14px;width:100%}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row input{flex:1;min-width:120px}
+input{background:#0b1020;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:inherit}
+.result{color:var(--cyan);font-weight:700;min-height:28px;margin-top:10px}.muted{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 12px;border-top:1px solid var(--line)}
+.notice{border-left:3px solid var(--cyan);padding:10px 13px;background:#101b2c;color:var(--muted);border-radius:8px;font-size:13px;margin-top:20px}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.stat{padding:13px}.hero{padding-top:20px}}
+</style>
+</head>
+<body>
+<header><div class="logo">VOR<span>TEX</span></div><div class="pill">Игровая арена · демо-версия</div></header>
+<main>
+<section class="hero"><h1>Войди в <span>VORTEX</span></h1><p>Мини-игры, ежедневные награды и виртуальные V-Coins. Играй ради развлечения и проверяй удачу — без денежных ставок и вывода средств.</p></section>
+<section class="stats">
+ <div class="stat"><small>Твой баланс</small><strong><span id="balance">1000</span> V-Coins</strong></div>
+ <div class="stat"><small>Ежедневный бонус</small><strong id="bonusStatus">Доступен</strong></div>
+ <div class="stat"><small>Статус</small><strong>Игрок</strong></div>
+</section>
+<div class="row"><button id="daily">Получить ежедневный бонус +100</button><button class="secondary" id="reset">Сбросить демо</button></div>
+<div class="section-title"><h2>Игровые режимы</h2><span class="pill">Только виртуальные очки</span></div>
+<section class="games">
+ <article class="card game"><div><div class="emoji">🎡</div><h3>Колесо</h3><p>Испытай удачу в одном вращении.</p></div><button data-game="wheel">Крутить · 50 V-Coins</button></article>
+ <article class="card game"><div><div class="emoji">🎲</div><h3>Кубик</h3><p>Угадай число от 1 до 6.</p></div><button data-game="dice">Играть · 30 V-Coins</button></article>
+ <article class="card game"><div><div class="emoji">💣</div><h3>Мины</h3><p>Выбери безопасную клетку.</p></div><button data-game="mines">Играть · 40 V-Coins</button></article>
+ <article class="card game"><div><div class="emoji">📈</div><h3>Crash</h3><p>Демо-раунд с виртуальным множителем.</p></div><button data-game="crash">Играть · 40 V-Coins</button></article>
+ <article class="card game"><div><div class="emoji">🃏</div><h3>Hi-Lo</h3><p>Угадай: следующее число выше или ниже.</p></div><button data-game="hilo">Играть · 30 V-Coins</button></article>
+ <article class="card game"><div><div class="emoji">⚡</div><h3>Реакция</h3><p>Проверь скорость реакции.</p></div><button data-game="reaction">Играть бесплатно</button></article>
+</section>
+<section class="panel"><h2 style="margin-top:0">Игровая консоль</h2><p class="muted">Выбери режим выше. Результат появится здесь.</p><div id="result" class="result" aria-live="polite">Ожидание игры…</div></section>
+<div class="notice">Важно: это клиентская демонстрационная версия. Баланс хранится только в браузере на этом устройстве и может быть изменён пользователем. Нет реальных аккаунтов, денежных ставок, обмена или вывода V-Coins. Не используй эту демо-версию для хранения ценных данных.</div>
+</main>
+<footer>© 2026 VORTEX · Демонстрационный игровой проект</footer>
+<script>
+const KEY='vortex_demo_balance_v1', BONUS='vortex_demo_bonus_v1';
+let balance=Number(localStorage.getItem(KEY) ?? 1000);
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,String(balance));$('balance').textContent=balance}
+function say(t){$('result').textContent=t}
+function updateBonus(){const used=localStorage.getItem(BONUS)===new Date().toDateString();$('bonusStatus').textContent=used?'Уже получен':'Доступен';$('daily').disabled=used}
+$('daily').addEventListener('click',()=>{if(localStorage.getItem(BONUS)===new Date().toDateString())return;balance+=100;localStorage.setItem(BONUS,new Date().toDateString());save();updateBonus();say('Ежедневный бонус начислен: +100 V-Coins.')});
+$('reset').addEventListener('click',()=>{if(!confirm('Сбросить демо-баланс до 1000 V-Coins?'))return;balance=1000;localStorage.removeItem(BONUS);save();updateBonus();say('Демо-данные сброшены.')});
+function play(game){
+ const costs={wheel:50,dice:30,mines:40,crash:40,hilo:30,reaction:0},cost=costs[game];
+ if(balance<cost){say('Недостаточно V-Coins. Получи ежедневный бонус.');return}
+ balance-=cost;let msg='';
+ if(game==='wheel'){let r=Math.random();let prize=r<.08?250:r<.28?100:r<.62?50:0;balance+=prize;msg=prize?`Колесо остановилось на ${prize}. Выигрыш: ${prize} V-Coins.`:'Колесо не принесло награды в этот раз.'}
+ if(game==='dice'){let n=1+Math.floor(Math.random()*6),guess=1+Math.floor(Math.random()*6);if(n===guess){balance+=150;msg=`Выпало ${n}. Совпадение! +150 V-Coins.`}else msg=`Выпало ${n}, твоя случайная догадка — ${guess}. Попробуй ещё.`}
+ if(game==='mines'){let safe=Math.random()>.35;if(safe){balance+=75;msg='Безопасная клетка! +75 V-Coins.'}else msg='Мина! Раунд завершён, ставка демо-очков потеряна.'}
+ if(game==='crash'){let mult=1+Math.random()*3,win=Math.random()>.38;if(win){let prize=Math.floor(cost*mult);balance+=prize;msg=`Ты вышел на x${mult.toFixed(2)}. Начислено ${prize} V-Coins.`}else msg='Множитель сорвался до выхода. Раунд завершён.'}
+ if(game==='hilo'){let a=1+Math.floor(Math.random()*13),b=1+Math.floor(Math.random()*13);if(b>a){balance+=75;msg=`Было ${a}, стало ${b}: выше. +75 V-Coins.`}else msg=`Было ${a}, стало ${b}: не выше. Раунд завершён.`}
+ if(game==='reaction'){let start=performance.now();msg='Тест реакции: нажми OK как можно быстрее.';alert(msg);let elapsed=Math.round(performance.now()-start);balance+=Math.max(0,100-Math.floor(elapsed/10));msg=`Время реакции: ${elapsed} мс. Начислены демо-очки.`}
+ save();say(msg);
+}
+document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>play(b.dataset.game)));
+save();updateBonus();
+</script>
+</body></html>
